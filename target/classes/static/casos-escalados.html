@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>WXN · Casos escalados</title>
+    <link rel="stylesheet" href="css/casos.css">
+</head>
+<body>
+
+<header class="topo">
+    <div class="topo__marca" aria-hidden="true">W</div>
+    <div class="topo__titulo">
+        <h1>Casos escalados</h1>
+        <p>Conversas que o assistente passou para uma pessoa, por ordem de chegada</p>
+    </div>
+    <label class="topo__atendente">
+        <span>Você é</span>
+        <select id="atendente" aria-label="Atendente que está usando a tela"></select>
+    </label>
+</header>
+
+<main class="painel">
+
+    <nav class="lista" aria-label="Casos">
+        <section>
+            <h2 class="lista__titulo">Na fila <span class="contador" id="contador-fila">0</span></h2>
+            <ul class="cards" id="lista-fila"></ul>
+            <p class="vazio" id="vazio-fila" hidden>Nenhum caso aguardando. Quando um cliente pedir um atendente no chat, o caso aparece aqui.</p>
+        </section>
+        <section>
+            <h2 class="lista__titulo">Em atendimento <span class="contador" id="contador-atendimento">0</span></h2>
+            <ul class="cards" id="lista-atendimento"></ul>
+            <p class="vazio" id="vazio-atendimento" hidden>Ninguém assumiu um caso ainda.</p>
+        </section>
+        <p class="atualizado" id="atualizado" aria-live="polite"></p>
+    </nav>
+
+    <section class="detalhe" id="detalhe" aria-live="polite">
+        <div class="detalhe__vazio" id="detalhe-vazio">
+            <p>Selecione um caso na fila para ver o resumo.</p>
+        </div>
+
+        <article id="detalhe-caso" hidden>
+            <header class="detalhe__cabecalho">
+                <div>
+                    <p class="detalhe__rotulo">Protocolo</p>
+                    <h2 id="d-protocolo"></h2>
+                </div>
+                <span class="selo" id="d-status"></span>
+            </header>
+
+            <dl class="resumo">
+                <div><dt>Cliente</dt><dd id="d-cliente"></dd></div>
+                <div><dt>Setor</dt><dd id="d-setor"></dd></div>
+                <div><dt>Assunto</dt><dd id="d-assunto"></dd></div>
+                <div><dt>Chegou em</dt><dd id="d-chegou"></dd></div>
+                <div><dt>Tempo de espera</dt><dd id="d-espera"></dd></div>
+                <div><dt>Atendente</dt><dd id="d-atendente"></dd></div>
+            </dl>
+
+            <h3>O que o bot já tentou</h3>
+            <ol class="tentativas" id="d-tentativas"></ol>
+
+            <div class="acoes">
+                <button type="button" class="botao botao--principal" id="btn-assumir">Assumir caso</button>
+                <button type="button" class="botao" id="btn-conversa" aria-expanded="false" aria-controls="d-conversa">
+                    Ver conversa completa
+                </button>
+            </div>
+            <p class="aviso" id="aviso" role="alert" hidden></p>
+
+            <section class="conversa" id="d-conversa" hidden aria-label="Conversa completa"></section>
+        </article>
+    </section>
+
+</main>
+
+<script src="js/casos.js"></script>
+</body>
+</html>

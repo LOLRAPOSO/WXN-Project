@@ -1,0 +1,230 @@
+classDiagram
+    direction TB
+
+    %% Modelo de classes do Grupo 13 — Semana 16.
+    %% Corresponde ao codigo em src/main/java/br/com/wxn/chatbot (branch semana-16).
+    %% Escopo: triagem (Epico 1) encadeada ao escalonamento (Epico 3).
+
+    %% ---------- APRESENTACAO (web) ----------
+    class ChatController {
+        <<controller>>
+        -ServicoConversa servicoConversa
+        +iniciar() RespostaChatbot
+        +menu(String protocolo) RespostaChatbot
+        +responder(MensagemCliente mensagem) RespostaChatbot
+    }
+    class CasoController {
+        <<controller>>
+        -ServicoEscalonamento servicoEscalonamento
+        -ServicoConversa servicoConversa
+        +painel() Painel
+        +detalhe(Long id) CasoDetalhe
+        +assumir(Long id, PedidoAssumir pedido) CasoDetalhe
+        +atendentes() List~AtendenteDto~
+        +situacao(String protocolo) SituacaoDoCliente
+    }
+
+    %% ---------- NEGOCIO (servico) ----------
+    class ServicoConversa {
+        <<service>>
+        -ConversaRepository conversas
+        -Chatbot chatbot
+        -Clock relogio
+        +iniciar() RespostaChatbot
+        +responder(String protocolo, String texto) RespostaChatbot
+        +mostrarMenu(String protocolo) RespostaChatbot
+        +buscar(String protocolo) Conversa
+    }
+    class Chatbot {
+        -MotorTriagem motorTriagem
+        -FilaDeAtendimento fila
+        -Clock relogio
+        +iniciarConversa(Conversa conversa) RespostaChatbot
+        +mostrarMenu(Conversa conversa) RespostaChatbot
+        +responder(Conversa conversa, String texto) RespostaChatbot
+        -encaminhar(Conversa c, OpcaoMenu o) RespostaChatbot
+        -perguntarAssunto(Conversa conversa) RespostaChatbot
+    }
+    class MotorTriagem {
+        -List~OpcaoMenu~ menuInicial
+        +getMenuInicial() List~OpcaoMenu~
+        +escolher(int numero) Optional~OpcaoMenu~
+        +opcaoFalarComAtendente() OpcaoMenu
+        +escolherAssunto(int numero) Optional~OpcaoMenu~
+    }
+    class FilaDeAtendimento {
+        <<interface>>
+        +encaminhar(Conversa conversa, Setor setor) int
+        +posicaoNaFila(Conversa conversa) int
+        +atendenteResponsavel(Conversa conversa) Optional~String~
+    }
+    class ServicoEscalonamento {
+        <<service>>
+        -CasoEscaladoRepository casos
+        -AtendenteRepository atendentes
+        -Clock relogio
+        +encaminhar(Conversa conversa, Setor setor) int
+        +posicaoNaFila(Conversa conversa) int
+        +atendenteResponsavel(Conversa conversa) Optional~String~
+        +fila() List~CasoEscalado~
+        +emAtendimento() List~CasoEscalado~
+        +buscar(Long idCaso) CasoEscalado
+        +assumir(Long idCaso, Long idAtendente) CasoEscalado
+    }
+    class GeradorProtocolo {
+        <<utilitario>>
+        +prefixoDoDia(LocalDate dia)$ String
+        +gerar(LocalDate dia, long jaEmitidosNoDia)$ String
+    }
+    class RespostaChatbot {
+        <<record>>
+        +String protocolo
+        +List~String~ mensagens
+        +List~ItemMenu~ opcoes
+        +boolean naFila
+    }
+
+    %% ---------- DOMINIO (modelo e conhecimento) ----------
+    class Conversa {
+        <<entity>>
+        -Long id
+        -String protocolo
+        -LocalDateTime iniciadaEm
+        -StatusConversa status
+        -Setor setor
+        -Cliente cliente
+        -List~Mensagem~ mensagens
+        -List~String~ passosDaTriagem
+        +registrarMensagem(Remetente r, String texto, LocalDateTime quando) Mensagem
+        +registrarPasso(String descricao) void
+        +pedirAssunto() void
+        +voltarParaTriagem() void
+        +entrarNaFila(Setor setor) void
+        +iniciarAtendimento() void
+        +foiEscalada() boolean
+    }
+    class Mensagem {
+        <<entity>>
+        -Long id
+        -Remetente remetente
+        -String texto
+        -LocalDateTime enviadaEm
+        +getRemetente() Remetente
+        +getTexto() String
+    }
+    class Cliente {
+        <<entity>>
+        -Long id
+        -String nome
+        -String cpf
+        -String telefone
+        +anonimo()$ Cliente
+        +identificar(String nome, String cpf) void
+        +informarTelefone(String telefone) void
+        +estaIdentificado() boolean
+        +descricao() String
+    }
+    class CasoEscalado {
+        <<entity>>
+        -Long id
+        -Conversa conversa
+        -Setor setor
+        -StatusCaso status
+        -Atendente atendente
+        -LocalDateTime criadoEm
+        -LocalDateTime assumidoEm
+        +assumir(Atendente quem, LocalDateTime agora) void
+        +estaNaFila() boolean
+        +tempoDeEsperaEmMinutos(LocalDateTime agora) long
+        +getAssunto() String
+        +oQueOBotJaTentou() List~String~
+        +getProtocolo() String
+    }
+    class Atendente {
+        <<entity>>
+        -Long id
+        -String nome
+        +getNome() String
+    }
+    class OpcaoMenu {
+        -String titulo
+        -Setor setor
+        -String resposta
+        -List~OpcaoMenu~ subopcoes
+        +adicionarSubopcao(OpcaoMenu subopcao) OpcaoMenu
+        +encaminhaParaFila() boolean
+        +temSubopcoes() boolean
+    }
+    class CasoJaAssumidoException {
+        <<exception>>
+    }
+
+    %% ---------- ACESSO A DADOS (repositorio) ----------
+    class ConversaRepository {
+        <<interface>>
+        +findByProtocolo(String protocolo) Optional~Conversa~
+        +countByProtocoloStartingWith(String prefixo) long
+    }
+    class CasoEscaladoRepository {
+        <<interface>>
+        +findByStatusOrderByCriadoEmAscIdAsc(StatusCaso status) List~CasoEscalado~
+        +findByStatusOrderByAssumidoEmDesc(StatusCaso status) List~CasoEscalado~
+        +findByConversa_Protocolo(String protocolo) Optional~CasoEscalado~
+    }
+    class AtendenteRepository {
+        <<interface>>
+        +findAllByOrderByNomeAsc() List~Atendente~
+    }
+
+    %% ---------- ENUMERACOES ----------
+    class Setor {
+        <<enumeration>>
+        SUPORTE_TECNICO
+        FINANCEIRO
+        OUTRO
+    }
+    class StatusConversa {
+        <<enumeration>>
+        EM_TRIAGEM
+        ESCOLHENDO_ASSUNTO
+        NA_FILA
+        EM_ATENDIMENTO
+    }
+    class StatusCaso {
+        <<enumeration>>
+        AGUARDANDO
+        EM_ATENDIMENTO
+    }
+    class Remetente {
+        <<enumeration>>
+        CLIENTE
+        BOT
+        SISTEMA
+    }
+
+    %% ---------- RELACOES ----------
+    ChatController ..> ServicoConversa : usa
+    CasoController ..> ServicoEscalonamento : usa
+    CasoController ..> ServicoConversa : usa
+
+    ServicoConversa ..> Chatbot : usa
+    ServicoConversa ..> ConversaRepository : usa
+    ServicoConversa ..> GeradorProtocolo : usa
+    Chatbot --> MotorTriagem
+    Chatbot --> FilaDeAtendimento
+    Chatbot ..> RespostaChatbot : devolve
+    FilaDeAtendimento <|.. ServicoEscalonamento : implementa
+    ServicoEscalonamento ..> CasoEscaladoRepository : usa
+    ServicoEscalonamento ..> AtendenteRepository : usa
+    MotorTriagem "1" o-- "1..*" OpcaoMenu : menu
+    OpcaoMenu "1" o-- "0..*" OpcaoMenu : subopcoes
+
+    Cliente "1" <-- "0..*" Conversa : cliente
+    Conversa "1" *-- "1..*" Mensagem : mensagens
+    CasoEscalado "0..1" --> "1" Conversa : conversa
+    CasoEscalado "0..*" --> "0..1" Atendente : atendente
+    CasoEscalado ..> CasoJaAssumidoException : lanca
+
+    ConversaRepository ..> Conversa
+    CasoEscaladoRepository ..> CasoEscalado
+    AtendenteRepository ..> Atendente

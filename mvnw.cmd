@@ -7,11 +7,6 @@ rem Uso: mvnw.cmd spring-boot:run   |   mvnw.cmd test   |   mvnw.cmd clean insta
 rem ---------------------------------------------------------------------------
 setlocal
 
-set "MAVEN_VERSION=3.9.9"
-set "DIST_URL=https://repo.maven.apache.org/maven2/org/apache/maven/apache-maven/%MAVEN_VERSION%/apache-maven-%MAVEN_VERSION%-bin.zip"
-set "WRAPPER_DIR=%USERPROFILE%\.m2\wrapper\dists\apache-maven-%MAVEN_VERSION%"
-set "MAVEN_HOME=%WRAPPER_DIR%\apache-maven-%MAVEN_VERSION%"
-
 if exist "%MAVEN_HOME%\bin\mvn.cmd" goto run
 
 echo Baixando o Maven %MAVEN_VERSION% (so na primeira vez)...
