@@ -1,5 +1,6 @@
 package br.com.wxn.chatbot.config;
 
+import br.com.wxn.chatbot.ia.AssistenteIa;
 import br.com.wxn.chatbot.modelo.Atendente;
 import br.com.wxn.chatbot.repositorio.AtendenteRepository;
 import br.com.wxn.chatbot.servico.Chatbot;
@@ -31,8 +32,9 @@ public class ChatbotConfig {
     }
 
     @Bean
-    public Chatbot chatbot(MotorTriagem motorTriagem, FilaDeAtendimento fila, Clock relogio) {
-        return new Chatbot(motorTriagem, fila, relogio);
+    public Chatbot chatbot(MotorTriagem motorTriagem, FilaDeAtendimento fila, Clock relogio,
+                           AssistenteIa assistente) {
+        return new Chatbot(motorTriagem, fila, relogio, assistente);
     }
 
     /**

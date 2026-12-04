@@ -4,6 +4,7 @@ import br.com.wxn.chatbot.conhecimento.OpcaoMenu;
 import br.com.wxn.chatbot.enums.Remetente;
 import br.com.wxn.chatbot.enums.Setor;
 import br.com.wxn.chatbot.enums.StatusConversa;
+import br.com.wxn.chatbot.ia.AssistenteIa;
 import br.com.wxn.chatbot.modelo.Conversa;
 import br.com.wxn.chatbot.modelo.RespostaChatbot;
 import br.com.wxn.chatbot.modelo.RespostaChatbot.ItemMenu;
@@ -45,11 +46,19 @@ public class Chatbot {
     private final MotorTriagem motorTriagem;
     private final FilaDeAtendimento fila;
     private final Clock relogio;
+    private final AssistenteIa assistente;
 
+    /** Sem IA: usado nos testes. */
     public Chatbot(MotorTriagem motorTriagem, FilaDeAtendimento fila, Clock relogio) {
+        this(motorTriagem, fila, relogio, AssistenteIa.desligado());
+    }
+
+    public Chatbot(MotorTriagem motorTriagem, FilaDeAtendimento fila, Clock relogio,
+                   AssistenteIa assistente) {
         this.motorTriagem = motorTriagem;
         this.fila = fila;
         this.relogio = relogio;
+        this.assistente = assistente;
     }
 
     /** Primeira mensagem do bot quando o cliente abre o chat (p. 2). */
@@ -96,6 +105,13 @@ public class Chatbot {
     private RespostaChatbot responderMenuInicial(Conversa conversa, String texto, Optional<Integer> numero) {
         Optional<OpcaoMenu> escolhida = numero.flatMap(motorTriagem::escolher);
         if (escolhida.isEmpty()) {
+            if (numero.isEmpty()) {
+                Optional<String> daIa = assistente.responder(texto.trim());
+                if (daIa.isPresent()) {
+                    conversa.registrarPasso("Cliente perguntou “" + texto.trim() + "”; a IA respondeu.");
+                    return responderCom(conversa, List.of(daIa.get()), itens(motorTriagem.getMenuInicial()));
+                }
+            }
             conversa.registrarPasso("Não entendeu “" + texto.trim() + "” e mostrou o menu de novo.");
             String erro = "Não encontrei essa opção. Digite um número de 1 a "
                     + motorTriagem.getMenuInicial().size() + ", ou digite atendente.";
