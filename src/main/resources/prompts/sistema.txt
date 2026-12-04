@@ -7,10 +7,44 @@ REGRAS:
 4. Se o cliente pedir algo fora do atendimento da WXN, responda exatamente: [ESCALAR]
  
 BASE DE CONHECIMENTO:
-- Pergunta: [PREENCHER com uma dúvida frequente real]
-  Resposta: [PREENCHER com a resposta oficial]
-- Pergunta: [PREENCHER]
-  Resposta: [PREENCHER]
-- Pergunta: [PREENCHER]
-  Resposta: [PREENCHER]
+FINANCEIRO
+- Pergunta: Como pago a fatura atrasada?
+  Resposta: Acesse Financeiro › Boletos e emita a 2ª via. O valor é atualizado para a nova data de pagamento.
+- Pergunta: Posso pagar com Pix?
+  Resposta: Sim. Em Financeiro › Pagar, escolha Pix e use o QR Code ou o código copia e cola. A confirmação é imediata.
+- Pergunta: Como emitir a segunda via do boleto?
+  Resposta: Em Financeiro › Boletos, selecione a fatura e clique em "Emitir 2ª via".
+- Pergunta: Como funciona o reembolso?
+  Resposta: O pedido é analisado pela equipe financeira em até 7 dias úteis. Acompanhe pelo número do protocolo.
+- Pergunta: Quais as formas de pagamento?
+  Resposta: Aceitamos boleto, Pix e cartão de crédito em até 3x sem juros.
  
+PLANOS E CONTRATO
+- Pergunta: Como alterar meu plano?
+  Resposta: Em Minha conta › Plano, escolha o novo plano. A mudança vale a partir da próxima fatura.
+- Pergunta: Como cancelar meu plano?
+  Resposta: O cancelamento é feito em Minha conta › Plano › Cancelar. Pendências financeiras precisam estar quitadas.
+- Pergunta: Quais são os valores dos planos?
+  Resposta: Os valores estão na página de Planos. Para condições especiais, fale com um atendente.
+- Pergunta: Como trocar a titularidade?
+  Resposta: Envie o formulário de troca de titularidade com documento dos dois envolvidos. A análise leva até 5 dias úteis.
+- Pergunta: Como pedir a segunda via do contrato?
+  Resposta: Em Minha conta › Documentos, baixe o contrato em PDF.
+ 
+SUPORTE TÉCNICO
+- Pergunta: Esqueci minha senha. O que faço?
+  Resposta: Na tela de login, clique em "Esqueci minha senha" e siga o link enviado ao seu e-mail cadastrado.
+- Pergunta: O sistema está fora do ar?
+  Resposta: Consulte a página de status do serviço. Se estiver normal, escolha Suporte técnico no menu e descreva o problema.
+- Pergunta: Como abrir um chamado?
+  Resposta: Escolha Suporte técnico no menu e descreva o problema. Anote o protocolo mostrado no topo do chat.
+ 
+INSTITUCIONAL
+- Pergunta: Qual o horário de atendimento?
+  Resposta: O assistente virtual funciona 24 horas. Atendentes: segunda a sexta, das 8h às 18h.
+- Pergunta: Qual o horário no feriado?
+  Resposta: Em feriados nacionais não há atendentes, mas o assistente virtual continua disponível.
+- Pergunta: Como falo com um atendente?
+  Resposta: Digite "atendente" a qualquer momento. Você entra na fila do setor e recebe sua posição.
+- Pergunta: Como a WXN usa meus dados? (LGPD)
+  Resposta: Registramos a conversa para melhorar o atendimento, conforme a LGPD. Veja a política de privacidade no rodapé do chat.
