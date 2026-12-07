@@ -1,0 +1,28 @@
+services:
+  - type: web
+    name: wxn-chatbot
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /          # precisa responder 200 (index.html em resources/static)
+    autoDeploy: true            # novo deploy a cada push na branch main
+    branch: main
+    envVars:
+      - key: JAVA_OPTS
+        value: "-Xmx400m -Xss256k -XX:+UseContainerSupport"
+      # Console do H2 desligado na versão publicada (só importa se usarmos H2)
+      - key: SPRING_H2_CONSOLE_ENABLED
+        value: "false"
+      # --- IA (valores secretos são pedidos no painel do Render, nunca ficam no Git) ---
+      - key: LLM_ATIVO
+        value: "true"
+      - key: LLM_TIMEOUT
+        value: "20"
+      - key: LLM_MAX_TOKENS
+        value: "300"
+      - key: LLM_URL
+        sync: false             # ex.: URL do Groq ou Cerebras (confirmar na documentação)
+      - key: LLM_MODELO
+        sync: false
+      - key: LLM_API_KEY
+        sync: false             # chave do provedor: só no painel do Render
