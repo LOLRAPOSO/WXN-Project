@@ -25,4 +25,8 @@ hs_err_pid*
 replay_pid*
 
 # vs-code
-.vscode/target/
+.vscode/
+target/
+.env
+application-local.properties
+.idea/
